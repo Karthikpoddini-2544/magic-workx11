@@ -1,0 +1,380 @@
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  Mail,
+  MapPin,
+  MessageCircle,
+} from 'lucide-react';
+import { CONTACT_CONTENT, HOW_WE_WORK, SITE_META } from '../data/siteContent';
+
+export const ContactPage: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const initialServiceParam = searchParams.get('service') ?? '';
+
+  const matchedService = CONTACT_CONTENT.formOptions.includes(
+    initialServiceParam as (typeof CONTACT_CONTENT.formOptions)[number]
+  )
+    ? initialServiceParam
+    : CONTACT_CONTENT.formOptions[0];
+
+  const [name, setName] = useState('');
+  const [service, setService] = useState<string>(matchedService);
+  const [message, setMessage] = useState('');
+  const [errors, setErrors] = useState<{ name?: string; message?: string }>({});
+  const [status, setStatus] = useState<{
+    type: 'idle' | 'success';
+    waUrl?: string;
+  }>({ type: 'idle' });
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  useEffect(() => {
+    if (
+      initialServiceParam &&
+      CONTACT_CONTENT.formOptions.includes(
+        initialServiceParam as (typeof CONTACT_CONTENT.formOptions)[number]
+      )
+    ) {
+      setService(initialServiceParam);
+      setStatus({ type: 'idle' });
+    }
+  }, [initialServiceParam]);
+
+  const buildWhatsAppUrl = () => {
+    const greeting = name.trim()
+      ? `Hi Magic Workx, I’m ${name.trim()}.`
+      : 'Hi Magic Workx, I’m a potential client.';
+    const interest = `I’m interested in: ${service}.`;
+    const body = message.trim() ? ` ${message.trim()}` : '';
+    return `https://wa.me/${SITE_META.whatsappNumber}?text=${encodeURIComponent(
+      `${greeting} ${interest}${body}`
+    )}`;
+  };
+
+  const buildMailtoUrl = () => {
+    const subject = encodeURIComponent(
+      `Enquiry: ${service}${name.trim() ? ` — ${name.trim()}` : ''}`
+    );
+    const bodyText = [
+      name.trim() ? `Name: ${name.trim()}` : '',
+      `Service needed: ${service}`,
+      '',
+      message.trim() ||
+        'Hello Magic Workx team, I would like to discuss a project.',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return `mailto:${SITE_META.email}?subject=${subject}&body=${encodeURIComponent(
+      bodyText
+    )}`;
+  };
+
+  const validate = () => {
+    const nextErrors: { name?: string; message?: string } = {};
+    if (!name.trim()) {
+      nextErrors.name = 'Please enter your name.';
+    }
+    if (!message.trim() || message.trim().length < 6) {
+      nextErrors.message =
+        'Please share a short note about your business or goal.';
+    }
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!validate()) return;
+    const waUrl = buildWhatsAppUrl();
+    setStatus({ type: 'success', waUrl });
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_META.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
+
+  return (
+    <>
+      {/* 1. DUAL-TONE SPLIT CONTACT STUDIO */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100svh-76px)]">
+        {/* Left Panel: Deep Forest Green Direct Channels */}
+        <div className="lg:col-span-5 bg-[#183B32] text-[#F5F0E6] px-6 sm:px-10 lg:px-14 xl:px-20 py-14 sm:py-20 lg:py-24 flex flex-col justify-between">
+          <div>
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.18em] text-[#D4926B] mb-5">
+              Magic Workx · Contact
+            </p>
+            <h1 className="font-display font-medium tracking-[-0.04em] leading-[0.98] text-[clamp(2.4rem,4.6vw,4.1rem)] overflow-hidden">
+              <span className="page-hero-line block">
+                {CONTACT_CONTENT.heading}
+              </span>
+            </h1>
+            <p className="mt-6 text-[1.03rem] leading-[1.7] text-[#BAC5B7] max-w-[38ch]">
+              {CONTACT_CONTENT.intro}
+            </p>
+          </div>
+
+          <div className="mt-14 divide-y divide-[#2E594D] border-y border-[#2E594D]">
+            <div className="py-6">
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#A9B7A5] mb-2 flex items-center gap-2">
+                <MessageCircle
+                  className="h-3.5 w-3.5 text-[#D4926B]"
+                  aria-hidden="true"
+                />
+                {SITE_META.whatsappLabel}
+              </p>
+              <a
+                href={SITE_META.whatsappDefaultHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-2 font-display text-[1.35rem] tracking-[-0.02em] text-[#F5F0E6] hover:text-[#D4926B] transition-colors"
+              >
+                WhatsApp · {SITE_META.whatsappDisplay}
+                <ArrowUpRight className="h-4.5 w-4.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
+
+            <div className="py-6">
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#A9B7A5] mb-2 flex items-center gap-2">
+                <Mail
+                  className="h-3.5 w-3.5 text-[#D4926B]"
+                  aria-hidden="true"
+                />
+                {SITE_META.emailLabel}
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${SITE_META.email}`}
+                  className="font-display text-[1.12rem] sm:text-[1.22rem] tracking-[-0.015em] text-[#F5F0E6] hover:text-[#D4926B] transition-colors break-all"
+                >
+                  {SITE_META.email}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[#A9B7A5] border border-[#2E594D] px-2.5 py-1 rounded-full transition-colors hover:border-[#F5F0E6] hover:text-[#F5F0E6] cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="h-3 w-3 text-[#D4926B]" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <div className="py-6">
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#A9B7A5] mb-1.5 flex items-center gap-2">
+                <MapPin
+                  className="h-3.5 w-3.5 text-[#D4926B]"
+                  aria-hidden="true"
+                />
+                Location
+              </p>
+              <p className="text-[0.98rem] text-[#F5F0E6]">
+                {SITE_META.serviceArea}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Panel: Warm Ivory Editorial Enquiry Form */}
+        <div className="lg:col-span-7 bg-[#F5F0E6] text-[#202421] px-6 sm:px-10 lg:px-16 xl:px-24 py-14 sm:py-20 lg:py-24 flex items-center">
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="w-full max-w-[600px] space-y-9 reveal-block"
+          >
+            <div>
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-[#B87550] mb-2">
+                Send an enquiry
+              </p>
+              <h2 className="font-display font-medium text-[clamp(1.65rem,2.6vw,2.2rem)] tracking-[-0.025em] text-[#183B32]">
+                Tell us what you are building
+              </h2>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-name"
+                className="block font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#4F5750] mb-2.5"
+              >
+                Your name
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                value={name}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  if (errors.name)
+                    setErrors((prev) => ({ ...prev, name: undefined }));
+                }}
+                placeholder="Your name"
+                autoComplete="name"
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'contact-name-error' : undefined}
+                className="w-full bg-transparent border-b border-[#B9B0A0] focus:border-[#183B32] pb-3 text-[1.06rem] text-[#183B32] placeholder:text-[#7E827B] outline-none transition-colors"
+              />
+              {errors.name && (
+                <p
+                  id="contact-name-error"
+                  role="alert"
+                  className="mt-2 text-[0.84rem] text-[#9F4021]"
+                >
+                  {errors.name}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-service"
+                className="block font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#4F5750] mb-2.5"
+              >
+                Service needed
+              </label>
+              <select
+                id="contact-service"
+                name="service"
+                value={service}
+                onChange={(e) => setService(e.target.value)}
+                className="w-full bg-transparent border-b border-[#B9B0A0] focus:border-[#183B32] pb-3 text-[1.06rem] text-[#183B32] outline-none transition-colors cursor-pointer"
+              >
+                {CONTACT_CONTENT.formOptions.map((option) => (
+                  <option key={option} value={option} className="bg-[#F5F0E6]">
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="contact-message"
+                className="block font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#4F5750] mb-2.5"
+              >
+                Your message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={4}
+                value={message}
+                onChange={(e) => {
+                  setMessage(e.target.value);
+                  if (errors.message) {
+                    setErrors((prev) => ({ ...prev, message: undefined }));
+                  }
+                }}
+                placeholder="Tell us about your business or goal"
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={
+                  errors.message ? 'contact-message-error' : undefined
+                }
+                className="w-full bg-transparent border-b border-[#B9B0A0] focus:border-[#183B32] pb-3 text-[1.06rem] text-[#183B32] placeholder:text-[#7E827B] outline-none transition-colors resize-y"
+              />
+              {errors.message && (
+                <p
+                  id="contact-message-error"
+                  role="alert"
+                  className="mt-2 text-[0.84rem] text-[#9F4021]"
+                >
+                  {errors.message}
+                </p>
+              )}
+            </div>
+
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+              <button
+                type="submit"
+                className="group mw-btn-primary bg-[#183B32] text-[#F5F0E6] text-[0.95rem] px-7 py-3.5 hover:bg-[#B87550] cursor-pointer"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                {CONTACT_CONTENT.submitLabel}
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+
+              <a
+                href={buildMailtoUrl()}
+                className="editorial-link text-[0.9rem] font-medium text-[#183B32] py-2 justify-center sm:justify-start"
+              >
+                {CONTACT_CONTENT.emailFallbackLabel}
+              </a>
+            </div>
+
+            {status.type === 'success' && status.waUrl && (
+              <div
+                role="status"
+                className="border-t border-[#D2C9BA] pt-5 text-[0.92rem] text-[#202421]"
+              >
+                Your message is ready in WhatsApp. If a new tab did not open
+                automatically,{' '}
+                <a
+                  href={status.waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#B87550] underline underline-offset-4"
+                >
+                  click here to open WhatsApp
+                </a>
+                .
+              </div>
+            )}
+
+            <p className="text-[0.8rem] text-[#4F5750] leading-[1.55]">
+              Submitting opens WhatsApp directly with your message pre-filled
+              and ready to send — no hidden server or stored form data.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      {/* 2. SOFT SAGE WASH — WHAT HAPPENS NEXT */}
+      <section className="bg-[#E6EBE3] text-[#202421] py-16 sm:py-20 border-t border-[#C3CEC0]">
+        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14">
+          <div className="mb-10">
+            <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-[#B87550] mb-2">
+              {HOW_WE_WORK.heading}
+            </p>
+            <h2 className="font-display font-medium text-[clamp(1.6rem,2.6vw,2.15rem)] tracking-[-0.025em] text-[#183B32]">
+              {HOW_WE_WORK.subtitle}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-[#C3CEC0] pt-8">
+            {HOW_WE_WORK.steps.slice(0, 3).map((step) => (
+              <div key={step.index}>
+                <span className="font-mono text-[0.72rem] tracking-[0.14em] text-[#B87550]">
+                  STEP {step.index}
+                </span>
+                <h3 className="mt-1.5 font-display font-medium text-[1.4rem] text-[#183B32]">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-[0.94rem] leading-[1.6] text-[#4F5750]">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
