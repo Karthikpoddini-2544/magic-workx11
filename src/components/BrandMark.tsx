@@ -1,43 +1,43 @@
 import React from 'react';
+import magicWorkxLogo from '../assets/magic-workx-logo.png';
 
 interface BrandMarkProps {
   variant?: 'light' | 'dark';
-  size?: 'sm' | 'md';
+  size?: 'sm' | 'md' | 'lg';
 }
 
+/**
+ * Renders the official Magic Workx logo image (preserving exact original proportions).
+ * On light backgrounds, sits inside a subtle Deep Aubergine badge so the ivory lettering
+ * and warm emblem remain crisply legible.
+ */
 export const BrandMark: React.FC<BrandMarkProps> = ({
   variant = 'light',
   size = 'md',
 }) => {
-  const isLight = variant === 'light';
-  const mainFill = isLight ? '#F5F0E6' : '#183B32';
-  const sageFill = isLight ? '#A9B7A5' : '#202421';
-  const dimClass = size === 'sm' ? 'h-5 w-5' : 'h-6 w-6';
-  const textClass =
+  const heightClass =
     size === 'sm'
-      ? 'text-[1.05rem] tracking-[-0.03em]'
-      : 'text-[1.18rem] tracking-[-0.035em]';
+      ? 'h-8 sm:h-9'
+      : size === 'lg'
+      ? 'h-12 sm:h-14'
+      : 'h-9 sm:h-10';
 
-  return (
-    <span className="inline-flex items-center gap-2.5 select-none">
-      <svg
-        viewBox="0 0 28 28"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={`${dimClass} shrink-0`}
-        aria-hidden="true"
-      >
-        <rect x="2" y="2" width="10" height="10" fill="#B87550" />
-        <rect x="16" y="2" width="10" height="24" fill={mainFill} />
-        <rect x="2" y="16" width="10" height="10" fill={sageFill} />
-      </svg>
-      <span
-        className={`font-display font-semibold leading-none ${textClass} ${
-          isLight ? 'text-[#F5F0E6]' : 'text-[#183B32]'
-        }`}
-      >
-        Magic<span className="font-normal opacity-80">Workx</span>
-      </span>
-    </span>
+  const img = (
+    <img
+      src={magicWorkxLogo}
+      alt="Magic Workx"
+      className={`${heightClass} w-auto object-contain block select-none`}
+      draggable={false}
+    />
   );
+
+  if (variant === 'dark') {
+    return (
+      <span className="inline-flex items-center rounded-lg bg-[#241629] px-3 py-1.5">
+        {img}
+      </span>
+    );
+  }
+
+  return <span className="inline-flex items-center">{img}</span>;
 };

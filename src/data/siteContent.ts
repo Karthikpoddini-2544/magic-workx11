@@ -35,7 +35,7 @@ export interface FounderMember {
   name: string;
   role: string;
   initials: string;
-  tone: 'forest' | 'copper' | 'sage' | 'charcoal';
+  tone: 'aubergine' | 'plum' | 'rose' | 'charcoal';
 }
 
 export interface PillarItem {
@@ -253,7 +253,7 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     serviceTag: 'Digital Marketing & Design',
     imageKey: 'cafe',
     imageAlt:
-      'Sunlit travertine café tabletop with handmade terracotta espresso cup, latte art, linen napkin, and croissant',
+      'Nine-tile cafe and dining Instagram grid showing dishes, drinks, chef moments, and restaurant ambiance',
   },
   {
     id: 'clinic-landing-page',
@@ -265,7 +265,7 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     serviceTag: 'Websites & Technology',
     imageKey: 'clinic',
     imageAlt:
-      'Calm contemporary clinic reception crafted with travertine stone, warm limewash plaster walls, and soft oak slats',
+      'Full clinic landing page interface mockup showing hero appointment section, services, process, and contact form',
   },
   {
     id: 'fresher-resume-makeover',
@@ -372,7 +372,7 @@ export const FOUNDERS: FounderMember[] = [
     name: 'K. Dileep Kumar',
     role: 'Co-founder',
     initials: 'KD',
-    tone: 'forest',
+    tone: 'aubergine',
   },
   {
     id: 'p-bharath',
@@ -380,7 +380,7 @@ export const FOUNDERS: FounderMember[] = [
     name: 'P. Bharath',
     role: 'Co-founder',
     initials: 'PB',
-    tone: 'copper',
+    tone: 'plum',
   },
   {
     id: 'ramya',
@@ -388,7 +388,7 @@ export const FOUNDERS: FounderMember[] = [
     name: 'Ramya',
     role: 'Co-founder & Sales Head',
     initials: 'R',
-    tone: 'sage',
+    tone: 'rose',
   },
   {
     id: 'gokul-v',

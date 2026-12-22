@@ -1,29 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Core Brand Palette */
-  --color-forest: #183b32;
-  --color-forest-deep: #122d26;
-  --color-forest-surface: #1e473c;
-  --color-forest-line: #2e594d;
+  /* Core Brand Palette — Aubergine, Plum, Dusty Rose, Soft Ivory, Muted Stone, Charcoal */
+  --color-aubergine: #241629;
+  --color-aubergine-deep: #1a101e;
+  --color-plum: #49344c;
+  --color-plum-soft: #5b435e;
 
-  --color-ivory: #f5f0e6;
-  --color-ivory-surface: #ece5d8;
-  --color-ivory-line: #d2c9ba;
+  --color-rose: #b98291;
+  --color-rose-hover: #a16a79;
+  --color-rose-light: #d09aa8;
 
-  --color-copper: #b87550;
-  --color-copper-hover: #9f603e;
-  --color-copper-soft: #d4926b;
+  --color-ivory: #f1eae5;
+  --color-ivory-surface: #e8dfda;
+  --color-ivory-line: #d4c7c0;
 
-  --color-sage: #a9b7a5;
-  --color-sage-wash: #e6ebe3;
-  --color-sage-line: #c3cec0;
+  --color-stone: #c9bdb7;
+  --color-stone-wash: #e9e1dc;
+  --color-stone-deep: #b0a29b;
 
-  --color-charcoal: #202421;
-  --color-charcoal-surface: #282e29;
-  --color-charcoal-line: #39403b;
-  --color-ink-muted-dark: #4f5750;
-  --color-ink-muted-light: #bac5b7;
+  --color-charcoal: #29252b;
+  --color-charcoal-surface: #332e36;
+  --color-ink-muted-dark: #594d5a;
+  --color-ink-muted-light: #d6ccc6;
 
   /* Typography */
   --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
@@ -33,7 +32,7 @@
 
 @layer base {
   html {
-    background-color: var(--color-forest);
+    background-color: var(--color-aubergine);
     color: var(--color-ivory);
     font-family: var(--font-sans);
     overflow-x: clip;
@@ -50,7 +49,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-copper);
+    outline: 2px solid var(--color-rose);
     outline-offset: 3px;
   }
 }
@@ -149,7 +148,7 @@
   animation-play-state: paused;
 }
 
-/* Button subtle magnetic arrow helper */
+/* Button subtle transition helper */
 .mw-btn-primary {
   display: inline-flex;
   align-items: center;

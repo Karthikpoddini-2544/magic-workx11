@@ -131,11 +131,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const hideFooterCta = pathname === '/contact';
 
   return (
-    <div className="editorial-grain min-h-screen flex flex-col bg-[#183B32]">
-      {/* Subtle copper top loading bar on route transition */}
+    <div className="editorial-grain min-h-screen flex flex-col bg-[#241629]">
+      {/* Subtle dusty rose top loading bar on route transition */}
       <div
         aria-hidden="true"
-        className={`fixed top-0 left-0 right-0 z-[70] h-[2px] origin-left bg-[#B87550] transition-all duration-300 pointer-events-none ${
+        className={`fixed top-0 left-0 right-0 z-[70] h-[2px] origin-left bg-[#B98291] transition-all duration-300 pointer-events-none ${
           isTransitioning
             ? 'scale-x-100 opacity-100'
             : 'scale-x-0 opacity-0'
